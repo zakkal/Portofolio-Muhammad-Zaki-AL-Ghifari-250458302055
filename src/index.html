@@ -1,94 +1,500 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>rockets</title>
-  <link href="output.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaki AL - Portofolio Pengembang</title>
+    <!-- Memuat Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Inter secara default */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            /* light blue-gray background */
+        }
+
+        /* Style untuk efek geometris */
+        .geometric-bg {
+            background-color: #1e293b;
+            /* slate-800 */
+        }
+
+        /* Style untuk card dengan bayangan dan sudut tegas */
+        .card-shadow {
+            box-shadow: 8px 8px 0px 0px #3b82f6;
+            /* Akses biru untuk bayangan geometris */
+        }
+
+        /* Untuk efek hover di tombol */
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 5px 5px 0px 0px #1d4ed8;
+            /* Darker blue on hover */
+            transform: translate(-3px, -3px);
+        }
+
+        /* Animasi untuk elemen dekoratif */
+        .animate-up-down {
+            animation: upDown 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes upDown {
+            from {
+                transform: translateY(0px);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-rotate {
+            animation: rotateElement 10s linear infinite;
+        }
+
+        @keyframes rotateElement {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
 </head>
 
-<body class="min-h-screen bg-slate-50 dark:bg-black dark:text-white">
-  <header class="bg-teal-700 text-white sticky top-0 z-10 bg">
+<body class="text-slate-800">
 
-    <section class="max-w-4xl mx-auto p-4 flex justify-between items-center ">
-      <h1 class="text-3xl font-medium text-white">
-        <a href="#hero">🚀 acme rockets</a>
-      </h1>
-      <div>
-        <button id="mobile-open-button" class="text-3xl sm:hidden focus:outline-none">
-          &#9776;
-        </button>
-        <nav class="hidden sm:block space-x-8 text-xl" aria-label="main">
-          <a href="#rockets " class="hover:opacity-90">rockets</a>
-          <a href="#testimonials " class="hover:opacity-90">testimonials</a>
-          <a href="#contact" class="hover:opacity-90">contact us</a>
+    <!-- Variabel untuk Nomor WhatsApp (Menggunakan kode negara 62) -->
+    <script>
+        const whatsappNumber = "6285810544838";
+        const whatsappLink = `https://wa.me/${whatsappNumber}`;
+
+        // Fungsi untuk mengarahkan ke WhatsApp
+        function openWhatsApp() {
+            window.open(whatsappLink, '_blank');
+        }
+    </script>
+
+    <!-- Header / Navigasi (Fixed Top) -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-extrabold text-slate-800 tracking-tight">Zaki Al<span
+                    class="text-blue-600">.</span></a>
+            <div class="space-x-4 hidden sm:block">
+                <a href="#about" class="text-slate-600 hover:text-blue-600 font-medium transition">Tentang</a>
+                <a href="#skills" class="text-slate-600 hover:text-blue-600 font-medium transition">Keahlian</a>
+                <a href="#projects" class="text-slate-600 hover:text-blue-600 font-medium transition">Proyek</a>
+                <a href="#contact" class="text-slate-600 hover:text-blue-600 font-medium transition">Kontak</a>
+            </div>
+            <!-- Tombol "Hubungi Saya" (mengarah ke WhatsApp) --><button onclick="openWhatsApp()"
+                class="hidden sm:block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-300 shadow-lg">
+                <div class="flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M10 2a8 8 0 00-8 8c0 1.986.67 3.82 1.8 5.385L2 19l3.615-1.8A8 8 0 0018 10a8 8 0 00-8-8zM7 13.5a1 1 0 112 0 1 1 0 01-2 0zm4 0a1 1 0 112 0 1 1 0 01-2 0z" />
+                    </svg>
+                    <span>WhatsApp</span>
+                </div>
+            </button>
+            <!-- Mobile Menu Icon (Placeholder) --><button class="sm:hidden text-slate-600 hover:text-blue-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
         </nav>
-      </div>
-    </section>
-  </header>
-  <main class="max-w-4xl mx-auto">
-    <section id="hero" class="flex flex-col-reverse justify-center sm:flex-row p-6 items-center gap-8 mb-12">
-      <article class="sm:w-1/2">
-        <h2 class="max-w-md text-4xl font-bold text-center sm:text-5xl sm:text-left text-slate-900 dark:text-white">
-          we boldy go <span class="text-indigo-700 dark:text-indigo-300">
-            where no rocket</span> has gone before...
-        </h2>
-        <p class="max-w-md text-2-xl mt-4 text-center sm:text-left text-slate-700 dark:text-slate-400">
-          we're building rockets for the next century today, from the moon to mars, jupiters and beyond...
-        <p class="max-w-md text-2-xl mt-4 text-center sm:text-left text-slate-700 dark:text-slate-400">
-          think acme rockets
-        </p>
-      </article>
-      <img src="../roket 4.jpg" class="w-1/2" alt="">
-    </section>
-    <hr class="mx-auto bg-black dark:bg-white w-1/2">
-    <section id="rockets" class="p-6 my-12">
-      <h2 class="text-4xl font-bold text-center sm:text-5xl mb-6 text-slate-900 dark:text-white ">
-        our Rockets
-      </h2>
-      <ul class="list-none mx-auto my-12 flex flex-col sm:flex-row items-center gap-8">
-         <li class="w-2/3 sm:w-5/6 flex flex-col items-center border-solid border-slate-900 dark:border-gray-100 bg-white dark:bg-black py-6 px-2 rounded-3xl shadow-xl">
-          <img src="../roket2.jpg" alt="explorer" class="w-1/2 mb-6">
-          <h3 class="text-3xl text-center text-slate-900 dark:text-white">explorer</h3>
-           <p class="hidden sm:block text-3xl text-center mt-2 text-slate-500 dark:text-slate-400">$</p >
-           <p class="sm:hidden text-2xl text-center mt-2 text-slate-900 dark:text-slate-400">Affordable exploration</p>
-            
-         </li>
-         <li class="w-2/3 sm:w-5/6 flex flex-col items-center border-solid border-slate-900 dark:border-gray-100 bg-white dark:bg-black py-6 px-2 rounded-3xl shadow-xl">
-          <img src="../roket2.jpg" alt="explorer" class="w-1/2 mb-6">
-          <h3 class="text-3xl text-center text-slate-900 dark:text-white">explorer</h3>
-           <p class="hidden sm:block text-3xl text-center mt-2 text-slate-500 dark:text-slate-400">$</p >
-           <p class="sm:hidden text-2xl text-center mt-2 text-slate-900 dark:text-slate-400">Affordable exploration</p>
-            
-         </li>
-         <li class="w-2/3 sm:w-5/6 flex flex-col items-center border-solid border-slate-900 dark:border-gray-100 bg-white dark:bg-black py-6 px-2 rounded-3xl shadow-xl">
-          <img src="../roket2.jpg" alt="explorer" class="w-1/2 mb-6">
-          <h3 class="text-3xl text-center text-slate-900 dark:text-white">explorer</h3>
-           <p class="hidden sm:block text-3xl text-center mt-2 text-slate-500 dark:text-slate-400">$</p >
-           <p class="sm:hidden text-2xl text-center mt-2 text-slate-900 dark:text-slate-400">Affordable exploration</p>
-            
-         </li>
-      </ul>
+    </header>
 
-    </section>
-    </section>
-    <hr class="mx-auto bg-black dark:bg-white w-1/2">
-    <section id="testimonials" class="p-6 my-12">
-      <h2 class="text-4xl font-bold text-center sm:text-5xl mb-6 text-slate-900 dark:text-white ">
-        testimonials
-      </h2>
+    <main>
+        <!-- Bagian 1: Hero Section (Geometris) -->
+        <section id="home" class="py-24 md:py-32 geometric-bg text-white relative overflow-hidden">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between relative z-10">
 
-    </section>
-    </section>
-    <hr class="mx-auto bg-black dark:bg-white w-1/2">
-    <section id="contact" class="p-6 my-12">
-      <h2 class="text-4xl font-bold text-center sm:text-5xl mb-6 text-slate-900 dark:text-white ">
-        contact us  
-      </h2>
+                <!-- Kiri: Teks & Tombol -->
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <span class="text-blue-400 font-semibold uppercase tracking-wider mb-2 block">Pengembang & back-end
+                        development</span>
+                    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+                        Halo, Saya <span class="text-blue-400">Zaki Al</span>
+                    </h1>
+                    <p class="text-slate-300 text-lg mb-8 max-w-lg">
+                        Membangun solusi digital yang efisien dan estetis, fokus pada pengalaman pengguna yang intuitif
+                        dan kode yang bersih.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#projects"
+                            class="btn-primary inline-block px-7 py-3 bg-blue-600 text-white font-bold rounded-lg transition duration-300 shadow-xl hover:bg-blue-700">Lihat
+                            Proyek</a>
+                        <!-- Tombol Hubungi di Hero (Mengarah ke WhatsApp) --><button onclick="openWhatsApp()"
+                            class="inline-block px-7 py-3 border-2 border-slate-300 text-slate-300 font-bold rounded-lg transition duration-300 hover:bg-slate-700">
+                            Hubungi (WA)
+                        </button>
+                    </div>
+                </div>
 
-    </section>
-  </main>
+                <!-- Kanan: Ilustrasi Geometris Abstrak -->
+                <div class="md:w-1/2 flex justify-center relative">
+                    <!-- Bentuk Hexagon (Lebih modern dan geometris dari lingkaran) -->
+                    <div
+                        class="w-64 h-64 bg-blue-600 opacity-30 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transform rotate-12 animate-rotate">
+                    </div>
+                    <div
+                        class="w-56 h-56 bg-slate-400 opacity-20 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transform -rotate-6 animate-rotate">
+                    </div>
+                    <div
+                        class="w-48 h-48 bg-blue-500 opacity-40 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full">
+                    </div>
+
+                    <!-- Contoh potongan kode atau elemen UI (lebih relevan untuk developer) -->
+                    <div
+                        class="bg-white p-6 rounded-lg shadow-xl border border-blue-200 text-slate-800 text-sm font-mono relative z-10 w-72 md:w-80 lg:w-96 animate-up-down">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="block w-3 h-3 bg-red-500 rounded-full"></span>
+                            <span class="block w-3 h-3 bg-yellow-500 rounded-full"></span>
+                            <span class="block w-3 h-3 bg-green-500 rounded-full"></span>
+                        </div>
+                        <pre class="whitespace-pre-wrap">
+<span class="text-blue-600">const</span> <span class="text-yellow-600">zaki</span> = {
+  <span class="text-green-600">name</span>: <span class="text-red-600">'Zaki Al'</span>,
+  <span class="text-green-600">role</span>: <span class="text-red-600">'Web Developer'</span>,
+  <span class="text-green-600">skills</span>: [
+    <span class="text-red-600">'HTML'</span>, <span class="text-red-600">'CSS'</span>,
+   
+  ],
+  <span class="text-green-600">sayHello</span>: (<span class="text-blue-600">name</span>) => {
+    <span class="text-blue-600">return</span> `Hello, <span class="text-purple-600">${name}</span>!`;
+  }
+};
+                        </pre>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Elemen dekoratif latar belakang (tidak terpengaruh oleh z-index konten) -->
+            <div class="absolute inset-0 overflow-hidden">
+                <div
+                    class="w-96 h-96 bg-blue-400 opacity-10 rounded-full absolute -bottom-20 -left-20 animate-up-down animate-rotate">
+                </div>
+                <div
+                    class="w-64 h-64 bg-blue-700 opacity-10 rounded-xl rotate-45 absolute -top-10 -right-10 animate-up-down">
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 2: Tentang Saya -->
+        <section id="about" class="py-20 md:py-28 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-4 text-center">Tentang Saya</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto mb-10"></div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Kiri: Teks -->
+                    <div>
+                        <p class="text-lg text-slate-700 mb-6">
+                            Saya Zaki Al, seorang pengembang penuh semangat yang berfokus pada backend development
+                            modern menggunakan teknologi seperti laravel dari bahasa pemograman php, dan saya juga bisa
+                            Front-End dan biasa nya saya memakai **Tailwisayand CSS**. Saya percaya bahwa desain dan
+                            fungsionalitas harus berjalan beriringan.
+                        </p>
+                        <p class="text-lg text-slate-700 mb-6">
+                            Latar belakang saya dalam pengembangan backend memberikan saya keunggulan dalam membangun
+                            sistem yang efisien, aman, dan terstruktur dengan baik. Dengan menggunakan framework
+                            Laravel, saya mampu merancang arsitektur aplikasi yang kuat serta memastikan integrasi
+                            antara frontend dan database berjalan dengan lancar.
+                        </p>
+                        <ul class="space-y-2 text-slate-700">
+                            <li class="flex items-center space-x-2"><span class="text-blue-600 font-bold">✓</span>
+                                Pengalaman membuat project automatic-gate</li>
+                            <li class="flex items-center space-x-2"><span class="text-blue-600 font-bold">✓</span>
+                                pengalaman membuat website pengaduan-masyarakat</li>
+                            <li class="flex items-center space-x-2"><span class="text-blue-600 font-bold">✓</span>
+                                mengembangkan web</li>
+                        </ul>
+                    </div>
+
+                    <!-- Kanan: Kartu Profil Geometris (Detail Kontak Diperbarui) -->
+                    <div
+                        class="bg-white p-8 rounded-lg card-shadow transition duration-300 hover:translate-x-1 hover:translate-y-1">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <!-- Placeholder Ikon Profil -->
+                            <div
+                                class="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.585 0 5.034.787 7.029 2.196M12 13a4 4 0 100-8 4 4 0 000 8z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Detail Kontak</h3>
+                        </div>
+                        <ul class="space-y-3 text-slate-700 border-t pt-4 mt-4">
+                            <li class="flex justify-between font-medium"><span>Nama:</span> <span
+                                    class="text-slate-900">Zaki Al</span></li>
+                            <li class="flex justify-between font-medium"><span>Pekerjaan:</span> <span
+                                    class="text-slate-900">Full-Stack Developer</span></li>
+                            <li class="flex justify-between font-medium"><span>Lokasi:</span> <span
+                                    class="text-slate-900">Tangerang, Indonesia</span></li>
+                            <!-- EMAIL DIPERBARUI -->
+                            <li class="flex justify-between font-medium"><span>Email:</span> <span
+                                    class="text-blue-600 break-all">zaki.alghifari0306@gmail.com</span></li>
+                            <!-- WHATSAPP DITAMBAHKAN -->
+                            <li class="flex justify-between font-medium"><span>WhatsApp:</span> <span
+                                    class="text-blue-600">085810544838</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 3: Keahlian (Skills) -->
+        <section id="skills" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-4 text-center">Tumpukan Teknologi (Tech Stack)</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto mb-10"></div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+                    <!-- Kartu Skill 1: HTML/CSS/Tailwind -->
+                    <div
+                        class="p-6 bg-slate-50 rounded-lg text-center border-l-4 border-blue-600 shadow-md hover:shadow-xl transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-3 text-blue-600"
+                            viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M12 2a1 1 0 011 1v1h-2V3a1 1 0 011-1zM5 4a2 2 0 012-2h6a2 2 0 012 2v2H5V4zM4 7a1 1 0 011-1h10a1 1 0 011 1v8a2 2 0 01-2 2H6a2 2 0 01-2-2V7zm2 4a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <h3 class="font-bold text-xl mb-1 text-slate-800">back-end</h3>
+                        <p class="text-sm text-slate-600">php, laravel, HTML5, CSS3, Tailwind CSS</p>
+                    </div>
+
+                    <!-- Kartu Skill 2: JavaScript/TypeScript -->
+                    <div
+                        class="p-6 bg-slate-50 rounded-lg text-center border-l-4 border-yellow-500 shadow-md hover:shadow-xl transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-3 text-yellow-500"
+                            viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M10 2a8 8 0 100 16 8 8 0 000-16zM6 9a1 1 0 112 0 1 1 0 01-2 0zm4 0a1 1 0 112 0 1 1 0 01-2 0zm4 0a1 1 0 112 0 1 1 0 01-2 0z" />
+                        </svg>
+                        <h3 class="font-bold text-xl mb-1 text-slate-800">Logika Inti</h3>
+                        <p class="text-sm text-slate-600"> php</p>
+                    </div>
+
+                    <!-- Kartu Skill 3: React/Vue -->
+                    <div
+                        class="p-6 bg-slate-50 rounded-lg text-center border-l-4 border-cyan-500 shadow-md hover:shadow-xl transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-3 text-cyan-500"
+                            viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                            <path fill-rule="evenodd"
+                                d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <h3 class="font-bold text-xl mb-1 text-slate-800">Framework</h3>
+                        <p class="text-sm text-slate-600">laravel</p>
+                    </div>
+
+                    <!-- Kartu Skill 4: Node/Database -->
+                    <div
+                        class="p-6 bg-slate-50 rounded-lg text-center border-l-4 border-green-600 shadow-md hover:shadow-xl transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-3 text-green-600"
+                            viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+                        </svg>
+                        <h3 class="font-bold text-xl mb-1 text-slate-800">Back-End & Database</h3>
+                        <p class="text-sm text-slate-600">Laravel, MySQL, PHP, RESTful API</p>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 4: Proyek Pilihan (Projects) -->
+        <section id="projects" class="py-20 md:py-28 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-4 text-center">Proyek Pilihan</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto mb-10"></div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+
+                    <!-- Proyek 1: E-Commerce Mockup -->
+                    <div
+                        class="bg-white rounded-lg overflow-hidden shadow-xl card-shadow transition duration-300 hover:shadow-2xl">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Aplikasi E-Commerce</h3>
+                            <p class="text-slate-600 text-sm mb-4">
+                                Proyek Full-Stack (MERN) dengan fitur keranjang, otentikasi, dan pembayaran.
+                            </p>
+                            <div class="flex flex-wrap space-x-2 mb-4">
+                                <span
+                                    class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-semibold">Laravel</span>
+                                <span
+                                    class="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full font-semibold">PHP</span>
+                                <span
+                                    class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-semibold">MySQL</span>
+                            </div>
+
+                            <a href="#"
+                                class="text-blue-600 font-semibold hover:text-blue-800 flex items-center space-x-1">
+                                <span>Lihat Demo</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 2: Dashboard Analitik Mockup -->
+                    <div
+                        class="bg-white rounded-lg overflow-hidden shadow-xl card-shadow transition duration-300 hover:shadow-2xl">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Dashboard Analitik</h3>
+                            <p class="text-slate-600 text-sm mb-4">
+                                Dashboard interaktif dibangun menggunakan Laravel dan Tailwind, dengan fokus pada
+                                manajemen data yang efisien serta tampilan antarmuka yang responsif.
+                            </p>
+                            <div class="flex flex-wrap space-x-2 mb-4">
+                                <span
+                                    class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-semibold">Laravel</span>
+                                <span
+                                    class="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full font-semibold">PHP</span>
+                                <span
+                                    class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-semibold">MySQL</span>
+                                <span
+                                    class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-semibold">RESTful
+                                    API</span>
+                            </div>
+
+                            <a href="#"
+                                class="text-blue-600 font-semibold hover:text-blue-800 flex items-center space-x-1">
+                                <span>Lihat Demo</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 3: Aplikasi Mobile (PWA) Mockup -->
+                    <div
+                        class="bg-white rounded-lg overflow-hidden shadow-xl card-shadow transition duration-300 hover:shadow-2xl">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Progressive Web App (PWA)</h3>
+                            <p class="text-slate-600 text-sm mb-4">
+                                Aplikasi daftar tugas yang dapat diinstal (installable) dengan fungsionalitas offline.
+                            </p>
+                            <div class="flex flex-wrap space-x-2 mb-4">
+                                <span
+                                    class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-semibold">Laravel</span>
+                                <span
+                                    class="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full font-semibold">PHP</span>
+                                <span
+                                    class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-semibold">MySQL</span>
+                                <span
+                                    class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-semibold">API
+                                    Integration</span>
+                            </div>
+
+                            <a href="#"
+                                class="text-blue-600 font-semibold hover:text-blue-800 flex items-center space-x-1">
+                                <span>Lihat Demo</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 5: Hubungi Saya (Contact) -->
+        <section id="contact" class="py-20 md:py-28 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-4">Mari Berdiskusi</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto mb-10"></div>
+
+                <p class="text-lg text-slate-700 mb-8">
+                    Tertarik untuk bekerja sama dalam proyek Anda berikutnya? Hubungi saya melalui email di bawah atau
+                    WhatsApp.
+                </p>
+
+                <div class="flex justify-center space-x-4 mb-8">
+                    <!-- Tombol WhatsApp --><button onclick="openWhatsApp()"
+                        class="btn-primary inline-flex items-center space-x-2 px-7 py-3 bg-green-600 text-white font-bold rounded-lg transition duration-300 hover:bg-green-700 shadow-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M10 2a8 8 0 00-8 8c0 1.986.67 3.82 1.8 5.385L2 19l3.615-1.8A8 8 0 0018 10a8 8 0 00-8-8zM7 13.5a1 1 0 112 0 1 1 0 01-2 0zm4 0a1 1 0 112 0 1 1 0 01-2 0z" />
+                        </svg>
+                        <span>WhatsApp Zaki</span>
+                    </button>
+                    <!-- Link Email --><a href="mailto:zaki.alghifari0306@gmail.com"
+                        class="inline-flex items-center space-x-2 px-7 py-3 border-2 border-blue-600 text-blue-600 font-bold rounded-lg transition duration-300 hover:bg-blue-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-9 13V11" />
+                        </svg>
+                        <span>Kirim Email</span>
+                    </a>
+                </div>
+
+                <!-- Formulir Kontak (dibiarkan sebagai placeholder visual) -->
+                <form class="bg-slate-50 p-8 rounded-lg card-shadow text-left">
+                    <div class="mb-4">
+                        <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="name" name="name" required
+                            class="w-full px-4 py-2 border-2 border-slate-300 rounded-lg focus:border-blue-600 focus:ring-blue-600 transition duration-150">
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Anda</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-2 border-2 border-slate-300 rounded-lg focus:border-blue-600 focus:ring-blue-600 transition duration-150">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Pesan</label>
+                        <textarea id="message" name="message" rows="4" required
+                            class="w-full px-4 py-2 border-2 border-slate-300 rounded-lg focus:border-blue-600 focus:ring-blue-600 transition duration-150"></textarea>
+                    </div>
+                    <!-- Tombol submit di form hanya sebagai ilustrasi karena tidak ada back-end --><button
+                        type="submit"
+                        class="btn-primary w-full px-6 py-3 bg-blue-600 text-white font-bold rounded-lg transition duration-300 hover:bg-blue-700 text-lg">
+                        Kirim Pesan (Placeholder)
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="geometric-bg py-10 text-white border-t border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="text-slate-400 hover:text-blue-400 transition">LinkedIn</a>
+                <a href="#" class="text-slate-400 hover:text-blue-400 transition">GitHub</a>
+                <a href="mailto:zaki.alghifari0306@gmail.com"
+                    class="text-slate-400 hover:text-blue-400 transition">Email</a>
+                <a href="javascript:void(0)" onclick="openWhatsApp()"
+                    class="text-slate-400 hover:text-blue-400 transition">WhatsApp</a>
+            </div>
+            <p class="text-slate-500 text-sm">&copy; 2025 Zaki Al. Dibangun dengan fokus Geometris dan Tailwind CSS.</p>
+        </div>
+    </footer>
 
 </body>
 
